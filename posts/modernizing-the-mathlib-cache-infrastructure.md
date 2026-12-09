@@ -113,6 +113,18 @@ instead of downloading it again on every machine:
   explains how.
 
 
+## Retiring the old endpoint
+We know that many projects depending on older versions of mathlib are not actively
+maintained, and they still have value: we will make an effort to keep their cache
+available. But we encourage projects that are active (and actively using the
+cache) to move to the new infrastructure.
+
+We would much rather projects switch on their own than be caught by surprise. If
+significant traffic remains on the old endpoint, we may run a few short
+brownouts: brief periods in which it stops answering, so that affected projects
+notice in a controlled way. We will announce these on Zulip, referring back to
+this post. If you follow the steps above, you won't be affected.
+
 ## Looking ahead
 `lake exe cache` predates Lake having a build cache of its own, but today `lake cache` already exists! We want mathlib to use Lake's native cache (`lake cache`), so that mathlib and its consumers fetch the pre-built artifacts in the standard way.
 
