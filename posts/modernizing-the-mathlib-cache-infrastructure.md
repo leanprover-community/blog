@@ -1,5 +1,5 @@
 ---
-author: 'Marcelo Lynch and Mathlib Initiative'
+author: 'Marcelo Lynch (Mathlib Initiative)'
 category: 'Announcements'
 date: 2026-12-09 12:00:00+00:00
 description: ''
