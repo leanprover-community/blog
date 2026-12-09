@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">Data served per day by the old mathlib cache storage</title>
-<desc id="d">Monthly average from January 2025 to December 2026. About 0.3 to 0.8 TB a day through 2025, growing through 2026 to about 8 TB a day from August to November 2026, and 17.4 TB a day in the first week of December 2026. On 19 October 2026 mathlib CI stopped publishing to this storage; since then it only serves older mathlib versions.</desc>
+<desc id="d">Monthly average from January 2025 to December 2026. About 0.3 to 0.8 TB a day through 2025, growing through 2026 to about 8 TB a day from August to November 2026, and 17.4 TB a day in the first week of December 2026. On 2 September 2026 the cache tool started reading from cache.mathlib.org by default; since then only older mathlib versions read from this storage.</desc>
 <rect width="760" height="400" fill="#ffffff"/>
 <text x="56" y="26" font-size="16" font-weight="600" fill="#191919">Data served per day by the old cache storage</text>
 <text x="56" y="46" font-size="12.5" fill="#666666">Monthly average, TB per day. Old Azure storage only; traffic on cache.mathlib.org is not included.</text>
@@ -14,9 +14,9 @@
 <text x="48" y="138.0" font-size="11.5" fill="#666666" text-anchor="end">15</text>
 <line x1="56" x2="736" y1="64.0" y2="64.0" stroke="#ececec" stroke-width="1"/>
 <text x="48" y="68.0" font-size="11.5" fill="#666666" text-anchor="end">20 TB</text>
-<line x1="668.4" x2="668.4" y1="69.6" y2="344.0" stroke="#191919" stroke-width="1"/>
-<text x="662.4" y="79.6" font-size="11.5" fill="#191919" text-anchor="end">19 Oct 2026: mathlib CI stops publishing here.</text>
-<text x="662.4" y="94.6" font-size="11.5" fill="#191919" text-anchor="end">From then on it only serves older mathlib versions.</text>
+<line x1="624.6" x2="624.6" y1="69.6" y2="344.0" stroke="#191919" stroke-width="1"/>
+<text x="618.6" y="79.6" font-size="11.5" fill="#191919" text-anchor="end">2 Sep 2026: the cache tool defaults to cache.mathlib.org.</text>
+<text x="618.6" y="94.6" font-size="11.5" fill="#191919" text-anchor="end">From then on, only older mathlib versions read from here.</text>
 <path d="M59.2,344.0 V343.9 Q59.2,339.9 63.2,339.9 H77.2 Q81.2,339.9 81.2,343.9 V344.0 Z" fill="#257de0"><title>Jan 2025: 0.29 TB per day</title></path>
 <text x="70.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Jan</text>
 <text x="70.2" y="378.0" font-size="11.5" fill="#191919" font-weight="600" text-anchor="middle">2025</text>
