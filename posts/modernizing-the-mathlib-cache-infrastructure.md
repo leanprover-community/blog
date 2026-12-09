@@ -119,4 +119,4 @@ instead of downloading it again on every machine:
 Work on this has already started and is [currently supported in experimental mode](https://github.com/leanprover-community/mathlib4/blob/master/Cache/README.md#lakes-cache). We expect to switch the `lake exe cache get` invocation to use the native `lake cache` behind the scenes by default in the coming months.
 
 ## Questions?
-You can ask questions or leave feedback in the `#mathlib4` or `#ecosystem infrastructure` streams on the Community Zulip.
+You can ask questions or leave feedback in the [#mathlib4](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4) or [#ecosystem infrastructure](https://leanprover.zulipchat.com/#narrow/channel/536994-ecosystem-infrastructure) streams on the Community Zulip.
