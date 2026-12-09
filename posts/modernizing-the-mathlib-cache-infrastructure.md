@@ -4,6 +4,7 @@ category: 'Announcements'
 date: 2026-12-09 12:00:00+00:00
 description: ''
 has_math: false
+comments: false
 link: ''
 slug: modernizing-the-mathlib-cache-infrastructure
 tags: 'mathlib, cache, infrastructure'
