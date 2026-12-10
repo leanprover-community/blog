@@ -14,6 +14,7 @@ type: text
 
 > **TL;DR.**
 > To reduce pressure on the mathlib caching infrastructure and avoid disruptions as we work on deprecating cache endpoints used by older mathlib versions, we ask that projects depending on mathlib follow these instructions:
+>
 > * Starting a new formalization project? Use the most recent Lean and mathlib versions you can!
 > * On `v4.34.0` or later: no need to take action, although bumping to recent versions of the toolchain is always recommended.
 > * On mathlib `v4.27.0` up to `v4.34.0-rc2`, set
