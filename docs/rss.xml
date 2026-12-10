@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Lean community blog</title><link>https://leanprover-community.github.io/blog/</link><description>This is the blog of the Lean prover community.</description><atom:link href="https://leanprover-community.github.io/blog/rss.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:"&gt;The Lean prover community&lt;/a&gt; </copyright><lastBuildDate>Thu, 10 Dec 2026 22:14:23 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Modernizing the mathlib cache infrastructure (we need your help!)</title><link>https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/</link><dc:creator>Marcelo Lynch (Mathlib Initiative)</dc:creator><description>&lt;blockquote&gt;
+<?xml-stylesheet type="text/xsl" href="assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Lean community blog</title><link>https://leanprover-community.github.io/blog/</link><description>This is the blog of the Lean prover community.</description><atom:link href="https://leanprover-community.github.io/blog/rss.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:"&gt;The Lean prover community&lt;/a&gt; </copyright><lastBuildDate>Thu, 10 Dec 2026 22:42:40 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Modernizing the mathlib cache infrastructure (we need your help!)</title><link>https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/</link><dc:creator>Marcelo Lynch (Mathlib Initiative)</dc:creator><description>&lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;TL;DR.&lt;/strong&gt;
 To reduce pressure on the mathlib caching infrastructure and avoid disruptions as we work on deprecating cache endpoints used by older mathlib versions, we ask that projects depending on mathlib follow these instructions:&lt;/p&gt;
 &lt;ul&gt;
@@ -25,15 +25,15 @@ contributors were roughly the same people, running &lt;code&gt;cache get&lt;/cod
 long-lived working trees. Today the consumer base is much larger than the
 contributor base, and its traffic is increasingly "machine"-shaped: CI fleets
 and evaluation or training environments that start many short-lived machines,
-each of which downloads the whole cache again. On our old Azure storage, the traffic has grown about 30 times in a year,
+each of which downloads the whole cache again. On the old endpoint, traffic has grown about 30 times in a year,
 doubling again since mid-November:&lt;/p&gt;
-&lt;p&gt;&lt;img alt="Data served per day by the old cache storage, January 2025 to December 2026" src="https://leanprover-community.github.io/blog/images/cache-azure-traffic.svg"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Data served per day by the old cache endpoint, January 2025 to December 2026" src="https://leanprover-community.github.io/blog/images/cache-old-endpoint-traffic.svg"&gt;&lt;/p&gt;
 &lt;h3&gt;Modernizing the infrastructure&lt;/h3&gt;
 &lt;p&gt;Over the last year we have moved the publishing of the cached artifacts to new infrastructure (hosted at &lt;code&gt;https://cache.mathlib.org&lt;/code&gt;):&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;In &lt;code&gt;v4.27.0&lt;/code&gt;, the cache tool gained &lt;code&gt;MATHLIB_CACHE_GET_URL&lt;/code&gt;, which lets clients choose another URL instead of the default one (now considered legacy!).&lt;/li&gt;
 &lt;li&gt;In &lt;code&gt;v4.34.0&lt;/code&gt;, the cache tool started reading from &lt;code&gt;cache.mathlib.org&lt;/code&gt; by default.&lt;/li&gt;
-&lt;li&gt;In October 2026, mathlib's CI stopped uploading to the old Azure storage. This old endpoint now only serves older versions of the cache tool and is on its way to deprecation.&lt;/li&gt;
+&lt;li&gt;In October 2026, mathlib's CI stopped uploading to the old endpoint, which now only serves older versions of the cache tool and is on its way to deprecation.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Projects depending on mathlib versions older than &lt;code&gt;v4.34.0&lt;/code&gt; still run a cache client which
 downloads straight from the old endpoint rather than from &lt;code&gt;cache.mathlib.org&lt;/code&gt;.&lt;/p&gt;

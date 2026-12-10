@@ -92,15 +92,15 @@ contributors were roughly the same people, running <code>cache get</code> by han
 long-lived working trees. Today the consumer base is much larger than the
 contributor base, and its traffic is increasingly "machine"-shaped: CI fleets
 and evaluation or training environments that start many short-lived machines,
-each of which downloads the whole cache again. On our old Azure storage, the traffic has grown about 30 times in a year,
+each of which downloads the whole cache again. On the old endpoint, traffic has grown about 30 times in a year,
 doubling again since mid-November:</p>
-<p><img alt="Data served per day by the old cache storage, January 2025 to December 2026" src="../../images/cache-azure-traffic.svg"></p>
+<p><img alt="Data served per day by the old cache endpoint, January 2025 to December 2026" src="../../images/cache-old-endpoint-traffic.svg"></p>
 <h3>Modernizing the infrastructure</h3>
 <p>Over the last year we have moved the publishing of the cached artifacts to new infrastructure (hosted at <code>https://cache.mathlib.org</code>):</p>
 <ul>
 <li>In <code>v4.27.0</code>, the cache tool gained <code>MATHLIB_CACHE_GET_URL</code>, which lets clients choose another URL instead of the default one (now considered legacy!).</li>
 <li>In <code>v4.34.0</code>, the cache tool started reading from <code>cache.mathlib.org</code> by default.</li>
-<li>In October 2026, mathlib's CI stopped uploading to the old Azure storage. This old endpoint now only serves older versions of the cache tool and is on its way to deprecation.</li>
+<li>In October 2026, mathlib's CI stopped uploading to the old endpoint, which now only serves older versions of the cache tool and is on its way to deprecation.</li>
 </ul>
 <p>Projects depending on mathlib versions older than <code>v4.34.0</code> still run a cache client which
 downloads straight from the old endpoint rather than from <code>cache.mathlib.org</code>.</p>
