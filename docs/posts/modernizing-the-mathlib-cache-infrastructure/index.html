@@ -68,13 +68,15 @@ To reduce pressure on the mathlib caching infrastructure and avoid disruptions a
     </header><div class="e-content entry-content" itemprop="articleBody text">
     <blockquote>
 <p><strong>TL;DR.</strong>
-To reduce pressure on the mathlib caching infrastructure and avoid disruptions as we work on deprecating cache endpoints used by older mathlib versions, we ask that projects depending on mathlib follow these instructions:
-* Starting a new formalization project? Use the most recent Lean and mathlib versions you can!
-* On <code>v4.34.0</code> or later: no need to take action, although bumping to recent versions of the toolchain is always recommended.
-* On mathlib <code>v4.27.0</code> up to <code>v4.34.0-rc2</code>, set
+To reduce pressure on the mathlib caching infrastructure and avoid disruptions as we work on deprecating cache endpoints used by older mathlib versions, we ask that projects depending on mathlib follow these instructions:</p>
+<ul>
+<li>Starting a new formalization project? Use the most recent Lean and mathlib versions you can!</li>
+<li>On mathlib <code>v4.34.0</code> or later: no need to take action, although bumping to recent versions of the toolchain is always recommended.</li>
+<li>On mathlib <code>v4.27.0</code> up to <code>v4.34.0-rc2</code>, set
   <code>MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4</code> wherever you run
-  <code>lake exe cache get</code>.
-* For versions older than <code>v4.27.0</code>: please bump your version of mathlib.</p>
+  <code>lake exe cache get</code>.</li>
+<li>For mathlib versions older than <code>v4.27.0</code>: please bump your version of mathlib.</li>
+</ul>
 </blockquote>
 <h3>Introduction</h3>
 <p>Mathlib is a large project, and compiling it from source can take a long time. For the benefit of its developers and downstream consumers,
@@ -98,13 +100,13 @@ doubling again since mid-November:</p>
 <ul>
 <li>In <code>v4.27.0</code>, the cache tool gained <code>MATHLIB_CACHE_GET_URL</code>, which lets clients choose another URL instead of the default one (now considered legacy!).</li>
 <li>In <code>v4.34.0</code>, the cache tool started reading from <code>cache.mathlib.org</code> by default.</li>
-<li>In <strong>October 2026</strong>, mathlib's CI stopped uploading to the old Azure storage, which now only serves older versions of the cache tool and is on its way to deprecation.</li>
+<li>In October 2026, mathlib's CI stopped uploading to the old Azure storage. This old endpoint now only serves older versions of the cache tool and is on its way to deprecation.</li>
 </ul>
 <p>Projects depending on mathlib versions older than <code>v4.34.0</code> still run a cache client which
-downloads straight from the old "legacy" endpoint rather than from <code>cache.mathlib.org</code>.</p>
-<p>As you can see from the graph above (which only plots the reads to the legacy endpoint), there is still a significant number of consumers of these old versions.</p>
+downloads straight from the old endpoint rather than from <code>cache.mathlib.org</code>.</p>
+<p>As you can see from the graph above (which only plots the reads to the old endpoint), there is still a significant number of consumers of these old versions.</p>
 <p><strong>However, the vast majority of the traffic is for versions that can switch today just by setting the <code>MATHLIB_CACHE_GET_URL</code> environment variable in their workloads.</strong></p>
-<p><strong>To reduce pressure on the old infrastructure and avoid disruptions as we work on deprecating the endpoint, we ask that projects depending on <code>mathlib</code> follow the instructions below.</strong></p>
+<p><strong>To reduce pressure on the old endpoint and avoid disruptions as we work on deprecating it, we ask that projects depending on mathlib follow the instructions below.</strong></p>
 <h3>Starting a new project? Use a recent version</h3>
 <p>If you are starting a new formalization effort, please build on a recent Lean and
 mathlib rather than pinning an old release. Recent versions use the new cache
@@ -118,7 +120,7 @@ that ships with Lean, so that anyone can verify your work (see the
 <a href="https://lean-lang.org/fro/roadmap/y4-1">FRO roadmap</a> and
 <a href="https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/">why this matters</a>).</p>
 <h3>Already on an older version?</h3>
-<p>If bumping the mathlib version is not possible, in many cases you can still point your <code>cache</code> client to the new infrastructure endpoint:</p>
+<p>If bumping the mathlib version is not possible, in many cases you can still point your cache client to the new endpoint:</p>
 <table>
 <thead><tr>
 <th>Your mathlib version</th>
@@ -128,7 +130,7 @@ that ships with Lean, so that anyone can verify your work (see the
 <tr>
 <td>
 <code>v4.34.0</code> or later</td>
-<td>Nothing.</td>
+<td>Nothing to do: you already use <code>cache.mathlib.org</code>.</td>
 </tr>
 <tr>
 <td>
@@ -139,7 +141,7 @@ that ships with Lean, so that anyone can verify your work (see the
 <tr>
 <td>Older than <code>v4.27.0</code>
 </td>
-<td>The variable is not available, please bump your version of mathlib.</td>
+<td>The variable is not available; please bump your version of mathlib.</td>
 </tr>
 </tbody>
 </table>
@@ -148,15 +150,11 @@ that ships with Lean, so that anyone can verify your work (see the
 lake exe cache get
 </pre>
 <ul>
-<li>
-<p>Please set this variable in the contexts where you run <code>lake exe cache get</code>: your shell, your CI
-workflow (<code>env:</code> in GitHub Actions), or your container image
-(<code>ENV MATHLIB_CACHE_GET_URL=...</code> in a Dockerfile).</p>
-</li>
-<li>
-<p>If you're using <code>lean-action</code>,
-update it to v1.7.0 (<code>leanprover/lean-action@v1</code> already picks this version).</p>
-</li>
+<li>Please set this variable in the contexts where you run <code>lake exe cache get</code>: your shell, your CI
+  workflow (<code>env:</code> in GitHub Actions), or your container image
+  (<code>ENV MATHLIB_CACHE_GET_URL=...</code> in a Dockerfile).</li>
+<li>If you're using <code>lean-action</code>,
+  update it to <code>v1.7.0</code> (<code>leanprover/lean-action@v1</code> already picks this version).</li>
 </ul>
 <h4>A note for heavy users</h4>
 <p>If you run many machines or containers on the same mathlib version (CI fleets,
@@ -182,10 +180,10 @@ brownouts: brief periods in which it stops answering, so that affected projects
 notice in a controlled way. We will announce these on Zulip, referring back to
 this post. If you follow the steps above, you won't be affected.</p>
 <h3>Looking ahead</h3>
-<p><code>lake exe cache</code> predates Lake having a build cache of its own, but today <code>lake cache</code> already exists! We want mathlib to use Lake's native cache (<code>lake cache</code>), so that mathlib and its consumers fetch the pre-built artifacts in the standard way.</p>
+<p><code>lake exe cache</code> predates Lake having a build cache of its own, but today <code>lake cache</code> already exists! We want mathlib to use Lake's native cache, so that mathlib and its consumers fetch the pre-built artifacts in the standard way.</p>
 <p>Work on this has already started and is <a href="https://github.com/leanprover-community/mathlib4/blob/master/Cache/README.md#lakes-cache">currently supported in experimental mode</a>. We expect to switch the <code>lake exe cache get</code> invocation to use the native <code>lake cache</code> behind the scenes by default in the coming months.</p>
 <h3>Questions?</h3>
-<p>You can ask questions or leave feedback in the <a href="https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4">#mathlib4</a> or <a href="https://leanprover.zulipchat.com/#narrow/channel/536994-ecosystem-infrastructure">#ecosystem infrastructure</a> streams on the Community Zulip.</p>
+<p>You can ask questions or leave feedback in the <a href="https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4">#mathlib4</a> or <a href="https://leanprover.zulipchat.com/#narrow/channel/536994-ecosystem-infrastructure">#ecosystem infrastructure</a> channels on the Lean community Zulip.</p>
     </div>
     <aside class="postpromonav"><nav><ul itemprop="keywords" class="tags">
 <li><a class="tag p-category" href="../../categories/cache/" rel="tag">cache</a></li>

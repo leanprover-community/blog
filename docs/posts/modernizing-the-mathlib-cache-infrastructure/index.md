@@ -14,12 +14,13 @@ type: text
 
 > **TL;DR.**
 > To reduce pressure on the mathlib caching infrastructure and avoid disruptions as we work on deprecating cache endpoints used by older mathlib versions, we ask that projects depending on mathlib follow these instructions:
+>
 > * Starting a new formalization project? Use the most recent Lean and mathlib versions you can!
-> * On `v4.34.0` or later: no need to take action, although bumping to recent versions of the toolchain is always recommended.
+> * On mathlib `v4.34.0` or later: no need to take action, although bumping to recent versions of the toolchain is always recommended.
 > * On mathlib `v4.27.0` up to `v4.34.0-rc2`, set
 >   `MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4` wherever you run
 >   `lake exe cache get`.
-> * For versions older than `v4.27.0`: please bump your version of mathlib.
+> * For mathlib versions older than `v4.27.0`: please bump your version of mathlib.
 
 
 ## Introduction
@@ -51,16 +52,16 @@ Over the last year we have moved the publishing of the cached artifacts to new i
 
 * In `v4.27.0`, the cache tool gained `MATHLIB_CACHE_GET_URL`, which lets clients choose another URL instead of the default one (now considered legacy!).
 * In `v4.34.0`, the cache tool started reading from `cache.mathlib.org` by default.
-* In **October 2026**, mathlib's CI stopped uploading to the old Azure storage, which now only serves older versions of the cache tool and is on its way to deprecation.
+* In October 2026, mathlib's CI stopped uploading to the old Azure storage. This old endpoint now only serves older versions of the cache tool and is on its way to deprecation.
 
 Projects depending on mathlib versions older than `v4.34.0` still run a cache client which
-downloads straight from the old "legacy" endpoint rather than from `cache.mathlib.org`.
+downloads straight from the old endpoint rather than from `cache.mathlib.org`.
 
-As you can see from the graph above (which only plots the reads to the legacy endpoint), there is still a significant number of consumers of these old versions.
+As you can see from the graph above (which only plots the reads to the old endpoint), there is still a significant number of consumers of these old versions.
 
 **However, the vast majority of the traffic is for versions that can switch today just by setting the `MATHLIB_CACHE_GET_URL` environment variable in their workloads.**
 
-**To reduce pressure on the old infrastructure and avoid disruptions as we work on deprecating the endpoint, we ask that projects depending on `mathlib` follow the instructions below.**
+**To reduce pressure on the old endpoint and avoid disruptions as we work on deprecating it, we ask that projects depending on mathlib follow the instructions below.**
 
 ## Starting a new project? Use a recent version
 
@@ -78,13 +79,13 @@ that ships with Lean, so that anyone can verify your work (see the
 [why this matters](https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/)).
 
 ## Already on an older version?
-If bumping the mathlib version is not possible, in many cases you can still point your `cache` client to the new infrastructure endpoint:
+If bumping the mathlib version is not possible, in many cases you can still point your cache client to the new endpoint:
 
 | Your mathlib version | What to do |
 |---|---|
-| `v4.34.0` or later | Nothing. |
+| `v4.34.0` or later | Nothing to do: you already use `cache.mathlib.org`. |
 | `v4.27.0` up to `v4.34.0-rc2` | Set `MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4` (see below). |
-| Older than `v4.27.0` | The variable is not available, please bump your version of mathlib. |
+| Older than `v4.27.0` | The variable is not available; please bump your version of mathlib. |
 
 For example:
 
@@ -94,11 +95,10 @@ lake exe cache get
 ```
 
 - Please set this variable in the contexts where you run `lake exe cache get`: your shell, your CI
-workflow (`env:` in GitHub Actions), or your container image
-(`ENV MATHLIB_CACHE_GET_URL=...` in a Dockerfile).
-
+  workflow (`env:` in GitHub Actions), or your container image
+  (`ENV MATHLIB_CACHE_GET_URL=...` in a Dockerfile).
 - If you're using `lean-action`,
-update it to v1.7.0 (`leanprover/lean-action@v1` already picks this version).
+  update it to `v1.7.0` (`leanprover/lean-action@v1` already picks this version).
 
 ### A note for heavy users
 If you run many machines or containers on the same mathlib version (CI fleets,
@@ -127,9 +127,9 @@ notice in a controlled way. We will announce these on Zulip, referring back to
 this post. If you follow the steps above, you won't be affected.
 
 ## Looking ahead
-`lake exe cache` predates Lake having a build cache of its own, but today `lake cache` already exists! We want mathlib to use Lake's native cache (`lake cache`), so that mathlib and its consumers fetch the pre-built artifacts in the standard way.
+`lake exe cache` predates Lake having a build cache of its own, but today `lake cache` already exists! We want mathlib to use Lake's native cache, so that mathlib and its consumers fetch the pre-built artifacts in the standard way.
 
 Work on this has already started and is [currently supported in experimental mode](https://github.com/leanprover-community/mathlib4/blob/master/Cache/README.md#lakes-cache). We expect to switch the `lake exe cache get` invocation to use the native `lake cache` behind the scenes by default in the coming months.
 
 ## Questions?
-You can ask questions or leave feedback in the [#mathlib4](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4) or [#ecosystem infrastructure](https://leanprover.zulipchat.com/#narrow/channel/536994-ecosystem-infrastructure) streams on the Community Zulip.
+You can ask questions or leave feedback in the [#mathlib4](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4) or [#ecosystem infrastructure](https://leanprover.zulipchat.com/#narrow/channel/536994-ecosystem-infrastructure) channels on the Lean community Zulip.
