@@ -16,7 +16,7 @@
 <text x="45" y="80.5" font-size="13" fill="#666666" text-anchor="end">20 TB</text>
 <line x1="532.8" x2="532.8" y1="80" y2="352" stroke="#191919" stroke-width="1"/>
 <text x="526.8" y="90" font-size="13" fill="#191919" text-anchor="end">2 Sep 2026: the cache tool defaults to cache.mathlib.org.</text>
-<text x="526.8" y="107" font-size="13" fill="#191919" text-anchor="end">From then on, only older mathlib versions read from here.</text>
+<text x="526.8" y="107" font-size="13" fill="#191919" text-anchor="end">From then on, only older mathlib versions read from the old endpoint.</text>
 <path d="M55.1,352 V352.0 Q55.1,348.0 59.1,348.0 H68.9 Q72.9,348.0 72.9,352.0 V352 Z" fill="#257de0"><title>Jan 2025: 0.29 TB per day</title></path>
 <text x="64.0" y="371" font-size="13" fill="#666666" text-anchor="middle">Jan</text>
 <text x="64.0" y="389" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">2025</text>
