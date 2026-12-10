@@ -83,7 +83,7 @@ If bumping the mathlib version is not possible, in many cases you can still poin
 
 | Your mathlib version | What to do |
 |---|---|
-| `v4.34.0` or later | Nothing. |
+| `v4.34.0` or later | Nothing to do: you already use `cache.mathlib.org`. |
 | `v4.27.0` up to `v4.34.0-rc2` | Set `MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4` (see below). |
 | Older than `v4.27.0` | The variable is not available; please bump your version of mathlib. |
 
