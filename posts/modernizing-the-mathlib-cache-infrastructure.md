@@ -52,7 +52,7 @@ Over the last year we have moved the publishing of the cached artifacts to new i
 
 * In `v4.27.0`, the cache tool gained `MATHLIB_CACHE_GET_URL`, which lets clients choose another URL instead of the default one (now considered legacy!).
 * In `v4.34.0`, the cache tool started reading from `cache.mathlib.org` by default.
-* In **October 2026**, mathlib's CI stopped uploading to the old Azure storage. This old endpoint now only serves older versions of the cache tool and is on its way to deprecation.
+* In October 2026, mathlib's CI stopped uploading to the old Azure storage. This old endpoint now only serves older versions of the cache tool and is on its way to deprecation.
 
 Projects depending on mathlib versions older than `v4.34.0` still run a cache client which
 downloads straight from the old endpoint rather than from `cache.mathlib.org`.
