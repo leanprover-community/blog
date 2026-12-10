@@ -2,8 +2,8 @@
 <title id="t">Data served per day by the old mathlib cache storage</title>
 <desc id="d">Monthly average from January 2025 to December 2026. About 0.3 to 0.8 TB a day through 2025, growing through 2026 to about 8 TB a day from August to November 2026, and 17.4 TB a day in the first week of December 2026. On 2 September 2026 the cache tool started reading from cache.mathlib.org by default; since then only older mathlib versions read from this storage.</desc>
 <rect width="640" height="420" fill="#ffffff"/>
-<text x="52" y="26" font-size="17" font-weight="600" fill="#191919">Data served per day by the old cache storage</text>
-<text x="52" y="47" font-size="13" fill="#666666">Monthly average, TB per day. Old Azure storage only, not cache.mathlib.org.</text>
+<text x="52" y="26" font-size="17" font-weight="600" fill="#191919">Data served per day by the old cache endpoint</text>
+<text x="52" y="47" font-size="13" fill="#666666">Monthly average, TB per day. Old endpoint only, not cache.mathlib.org.</text>
 <line x1="52" x2="628" y1="352.0" y2="352.0" stroke="#c8c8c8" stroke-width="1"/>
 <text x="45" y="356.5" font-size="13" fill="#666666" text-anchor="end">0</text>
 <line x1="52" x2="628" y1="283.0" y2="283.0" stroke="#ececec" stroke-width="1"/>
@@ -16,7 +16,7 @@
 <text x="45" y="80.5" font-size="13" fill="#666666" text-anchor="end">20 TB</text>
 <line x1="532.8" x2="532.8" y1="80" y2="352" stroke="#191919" stroke-width="1"/>
 <text x="526.8" y="90" font-size="13" fill="#191919" text-anchor="end">2 Sep 2026: the cache tool defaults to cache.mathlib.org.</text>
-<text x="526.8" y="107" font-size="13" fill="#191919" text-anchor="end">From then on, only older mathlib versions read from here.</text>
+<text x="526.8" y="107" font-size="13" fill="#191919" text-anchor="end">From then on, only older mathlib versions read from the old endpoint.</text>
 <path d="M55.1,352 V352.0 Q55.1,348.0 59.1,348.0 H68.9 Q72.9,348.0 72.9,352.0 V352 Z" fill="#257de0"><title>Jan 2025: 0.29 TB per day</title></path>
 <text x="64.0" y="371" font-size="13" fill="#666666" text-anchor="middle">Jan</text>
 <text x="64.0" y="389" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">2025</text>
