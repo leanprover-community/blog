@@ -1,5 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Lean community blog</title><link>https://leanprover-community.github.io/blog/</link><description>This is the blog of the Lean prover community.</description><atom:link href="https://leanprover-community.github.io/blog/rss.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:"&gt;The Lean prover community&lt;/a&gt; </copyright><lastBuildDate>Thu, 10 Dec 2026 00:37:22 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Lean verification of the Riemann Hypothesis</title><link>https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</link><dc:creator>Lean FRO and Mathlib Initiative</dc:creator><description>&lt;h2&gt;Lean verification of the Riemann Hypothesis&lt;/h2&gt;
+<?xml-stylesheet type="text/xsl" href="assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Lean community blog</title><link>https://leanprover-community.github.io/blog/</link><description>This is the blog of the Lean prover community.</description><atom:link href="https://leanprover-community.github.io/blog/rss.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:"&gt;The Lean prover community&lt;/a&gt; </copyright><lastBuildDate>Thu, 10 Dec 2026 01:01:17 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Modernizing the mathlib cache infrastructure (we need your help!)</title><link>https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/</link><dc:creator>Marcelo Lynch (Mathlib Initiative)</dc:creator><description>&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR.&lt;/strong&gt;
+To reduce pressure on the mathlib caching infrastructure and avoid disruptions as we work on deprecating cache endpoints used by older mathlib versions, we ask that projects depending on mathlib follow these instructions:
+* Starting a new formalization project? Use the most recent Lean and mathlib versions you can!
+* On &lt;code&gt;v4.34.0&lt;/code&gt; or later: no need to take action, although bumping to recent versions of the toolchain is always recommended.
+* On mathlib &lt;code&gt;v4.27.0&lt;/code&gt; up to &lt;code&gt;v4.34.0-rc2&lt;/code&gt;, set
+  &lt;code&gt;MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4&lt;/code&gt; wherever you run
+  &lt;code&gt;lake exe cache get&lt;/code&gt;.
+* For versions older than &lt;code&gt;v4.27.0&lt;/code&gt;: please bump your version of mathlib.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Mathlib is a large project, and compiling it from source can take a long time. For the benefit of its developers and downstream consumers,
+mathlib's CI builds each version once, pushes it to a cache, and projects depending on mathlib download the result with:&lt;/p&gt;
+&lt;pre class="code literal-block"&gt;lake exe cache get
+&lt;/pre&gt;
+&lt;p&gt;so that &lt;code&gt;lake build&lt;/code&gt; only compiles their own code. Almost every project that
+consumes mathlib runs this step (and &lt;code&gt;lean-action&lt;/code&gt; runs it in CI). The
+&lt;a href="https://github.com/leanprover-community/mathlib4/blob/master/Cache/README.md"&gt;cache README&lt;/a&gt;
+has more details.&lt;/p&gt;
+&lt;p&gt;The cache tool and its storage were built when mathlib's consumers and
+contributors were roughly the same people, running &lt;code&gt;cache get&lt;/code&gt; by hand on
+long-lived working trees. Today the consumer base is much larger than the
+contributor base, and its traffic is increasingly "machine"-shaped: CI fleets
+and evaluation or training environments that start many short-lived machines,
+each of which downloads the whole cache again. On our old Azure storage, the traffic has grown about 30 times in a year,
+doubling again since mid-November:&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Data served per day by the old cache storage, January 2025 to December 2026" src="https://leanprover-community.github.io/blog/images/cache-azure-traffic.svg"&gt;&lt;/p&gt;
+&lt;h3&gt;Modernizing the infrastructure&lt;/h3&gt;
+&lt;p&gt;Over the last year we have moved the publishing of the cached artifacts to new infrastructure (hosted at &lt;code&gt;https://cache.mathlib.org&lt;/code&gt;):&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;In &lt;code&gt;v4.27.0&lt;/code&gt;, the cache tool gained &lt;code&gt;MATHLIB_CACHE_GET_URL&lt;/code&gt;, which lets clients choose another URL instead of the default one (now considered legacy!).&lt;/li&gt;
+&lt;li&gt;In &lt;code&gt;v4.34.0&lt;/code&gt;, the cache tool started reading from &lt;code&gt;cache.mathlib.org&lt;/code&gt; by default.&lt;/li&gt;
+&lt;li&gt;In &lt;strong&gt;October 2026&lt;/strong&gt;, mathlib's CI stopped uploading to the old Azure storage, which now only serves older versions of the cache tool and is on its way to deprecation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Projects depending on mathlib versions older than &lt;code&gt;v4.34.0&lt;/code&gt; still run a cache client which
+downloads straight from the old "legacy" endpoint rather than from &lt;code&gt;cache.mathlib.org&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;As you can see from the graph above (which only plots the reads to the legacy endpoint), there is still a significant number of consumers of these old versions.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;However, the vast majority of the traffic is for versions that can switch today just by setting the &lt;code&gt;MATHLIB_CACHE_GET_URL&lt;/code&gt; environment variable in their workloads.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;To reduce pressure on the old infrastructure and avoid disruptions as we work on deprecating the endpoint, we ask that projects depending on &lt;code&gt;mathlib&lt;/code&gt; follow the instructions below.&lt;/strong&gt;&lt;/p&gt;
+&lt;h3&gt;Starting a new project? Use a recent version&lt;/h3&gt;
+&lt;p&gt;If you are starting a new formalization effort, please build on a recent Lean and
+mathlib rather than pinning an old release. Recent versions use the new cache
+endpoint out of the box, and, more importantly, they make your results easier for
+the community to verify.&lt;/p&gt;
+&lt;p&gt;Recent Lean toolchains
+(for example &lt;code&gt;v4.36.0&lt;/code&gt; or later) ship &lt;code&gt;lake check --paranoid&lt;/code&gt;, which replays a
+project through Lean's kernel and through every
+&lt;a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/"&gt;independent checker&lt;/a&gt;
+that ships with Lean, so that anyone can verify your work (see the
+&lt;a href="https://lean-lang.org/fro/roadmap/y4-1"&gt;FRO roadmap&lt;/a&gt; and
+&lt;a href="https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/"&gt;why this matters&lt;/a&gt;).&lt;/p&gt;
+&lt;h3&gt;Already on an older version?&lt;/h3&gt;
+&lt;p&gt;If bumping the mathlib version is not possible, in many cases you can still point your &lt;code&gt;cache&lt;/code&gt; client to the new infrastructure endpoint:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Your mathlib version&lt;/th&gt;
+&lt;th&gt;What to do&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;v4.34.0&lt;/code&gt; or later&lt;/td&gt;
+&lt;td&gt;Nothing.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;v4.27.0&lt;/code&gt; up to &lt;code&gt;v4.34.0-rc2&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Set &lt;code&gt;MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4&lt;/code&gt; (see below).&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Older than &lt;code&gt;v4.27.0&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The variable is not available, please bump your version of mathlib.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;pre class="code literal-block"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;MATHLIB_CACHE_GET_URL&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;https://cache.mathlib.org/mathlib4
+lake exe cache get
+&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Please set this variable in the contexts where you run &lt;code&gt;lake exe cache get&lt;/code&gt;: your shell, your CI
+workflow (&lt;code&gt;env:&lt;/code&gt; in GitHub Actions), or your container image
+(&lt;code&gt;ENV MATHLIB_CACHE_GET_URL=...&lt;/code&gt; in a Dockerfile).&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;If you're using &lt;code&gt;lean-action&lt;/code&gt;,
+update it to v1.7.0 (&lt;code&gt;leanprover/lean-action@v1&lt;/code&gt; already picks this version).&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;A note for heavy users&lt;/h4&gt;
+&lt;p&gt;If you run many machines or containers on the same mathlib version (CI fleets,
+evaluation harnesses, training pipelines), please keep a local copy of the cache
+instead of downloading it again on every machine:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Fetch it once (in a single job, or when building your image) and share that copy
+  with the others, through the image itself or a shared &lt;code&gt;MATHLIB_CACHE_DIR&lt;/code&gt; (note that concurrent writes to the same cache directory are not supported).&lt;/li&gt;
+&lt;li&gt;For larger setups, serve the cache from your own storage: copy the &lt;code&gt;.ltar&lt;/code&gt; files
+  from a cache directory into &lt;code&gt;&amp;lt;your-url&amp;gt;/f/&lt;/code&gt; and point &lt;code&gt;MATHLIB_CACHE_GET_URL&lt;/code&gt; at
+  &lt;code&gt;&amp;lt;your-url&amp;gt;&lt;/code&gt;. The
+  &lt;a href="https://github.com/leanprover-community/mathlib4/blob/master/Cache/README.md#operating-an-external-cache"&gt;cache README&lt;/a&gt;
+  explains how.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Retiring the old endpoint&lt;/h3&gt;
+&lt;p&gt;We know that many projects depending on older versions of mathlib are not actively
+maintained, and they still have value: we will make an effort to keep their cache
+available. But we encourage projects that are active (and actively using the
+cache) to move to the new infrastructure.&lt;/p&gt;
+&lt;p&gt;We would much rather projects switch on their own than be caught by surprise. If
+significant traffic remains on the old endpoint, we may run a few short
+brownouts: brief periods in which it stops answering, so that affected projects
+notice in a controlled way. We will announce these on Zulip, referring back to
+this post. If you follow the steps above, you won't be affected.&lt;/p&gt;
+&lt;h3&gt;Looking ahead&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;lake exe cache&lt;/code&gt; predates Lake having a build cache of its own, but today &lt;code&gt;lake cache&lt;/code&gt; already exists! We want mathlib to use Lake's native cache (&lt;code&gt;lake cache&lt;/code&gt;), so that mathlib and its consumers fetch the pre-built artifacts in the standard way.&lt;/p&gt;
+&lt;p&gt;Work on this has already started and is &lt;a href="https://github.com/leanprover-community/mathlib4/blob/master/Cache/README.md#lakes-cache"&gt;currently supported in experimental mode&lt;/a&gt;. We expect to switch the &lt;code&gt;lake exe cache get&lt;/code&gt; invocation to use the native &lt;code&gt;lake cache&lt;/code&gt; behind the scenes by default in the coming months.&lt;/p&gt;
+&lt;h3&gt;Questions?&lt;/h3&gt;
+&lt;p&gt;You can ask questions or leave feedback in the &lt;a href="https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4"&gt;#mathlib4&lt;/a&gt; or &lt;a href="https://leanprover.zulipchat.com/#narrow/channel/536994-ecosystem-infrastructure"&gt;#ecosystem infrastructure&lt;/a&gt; streams on the Community Zulip.&lt;/p&gt;</description><category>cache</category><category>infrastructure</category><category>mathlib</category><guid>https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/</guid><pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate></item><item><title>Lean verification of the Riemann Hypothesis</title><link>https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</link><dc:creator>Lean FRO and Mathlib Initiative</dc:creator><description>&lt;h2&gt;Lean verification of the Riemann Hypothesis&lt;/h2&gt;
 &lt;p&gt;&lt;em&gt;Joint statement by the Lean FRO and the Mathlib Initiative.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;On November 20, 2026, Levent Alpöge &lt;a href="https://alpo.ge/remark.pdf"&gt;released&lt;/a&gt; a proof of the Riemann Hypothesis as a Lean library comprising 17 million lines of code. &lt;/p&gt;
 &lt;p&gt;We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct, and we congratulate him on this achievement.&lt;/p&gt;
@@ -28,14 +145,4 @@ In this sequel, we give a more detailed exposition of the inner workings of the 
 &lt;p&gt;&lt;a href="https://leanprover-community.github.io/blog/posts/simp-made-simple/"&gt;Read more…&lt;/a&gt; (12 min remaining to read)&lt;/p&gt;&lt;/div&gt;</description><category>meta</category><category>simp</category><category>simproc</category><guid>https://leanprover-community.github.io/blog/posts/simp-made-simple/</guid><pubDate>Tue, 02 Dec 2025 11:00:00 GMT</pubDate></item><item><title>Formalizing Class Field Theory</title><link>https://leanprover-community.github.io/blog/posts/cmi-class-field-theory-workshop/</link><dc:creator>Georgia Harbor-Collins and Mohit Hulse</dc:creator><description>&lt;div&gt;&lt;p&gt;This is a brief report on the &lt;a href="https://www.claymath.org/events/formalizing-class-field-theory/"&gt;CMI HIMR Summer School on Formalizing Class Field Theory&lt;/a&gt;, held at the Mathematical Institute, University of Oxford on 21–25 July, 2025.&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://leanprover-community.github.io/blog/posts/cmi-class-field-theory-workshop/"&gt;Read more…&lt;/a&gt; (3 min remaining to read)&lt;/p&gt;&lt;/div&gt;</description><guid>https://leanprover-community.github.io/blog/posts/cmi-class-field-theory-workshop/</guid><pubDate>Fri, 22 Aug 2025 17:00:00 GMT</pubDate></item><item><title>Simons Foundation Lean Workshop</title><link>https://leanprover-community.github.io/blog/posts/simons-lean-workshop/</link><dc:creator>Antoine Chambert-Loir, Alex Kontorovich, and Heather MacBeth</dc:creator><description>&lt;div&gt;&lt;p&gt;This is a report on the Simons Foundation's 2025 MPS (Mathematics and Physical Sciences) &lt;a href="https://www.simonsfoundation.org/event/2025-mps-workshop-on-lean/"&gt;Workshop on Lean&lt;/a&gt;, held in New York City on June 16 - 25, 2025.&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://leanprover-community.github.io/blog/posts/simons-lean-workshop/"&gt;Read more…&lt;/a&gt; (13 min remaining to read)&lt;/p&gt;&lt;/div&gt;</description><guid>https://leanprover-community.github.io/blog/posts/simons-lean-workshop/</guid><pubDate>Sun, 03 Aug 2025 17:00:00 GMT</pubDate></item><item><title>Searching for Theorems in Mathlib</title><link>https://leanprover-community.github.io/blog/posts/searching-for-theorems-in-mathlib/</link><dc:creator>Bolton Bailey</dc:creator><description>&lt;div&gt;&lt;p&gt;A post for beginners on the different ways to search for theorems in mathlib, inspired by &lt;a href="https://www.youtube.com/watch?v=UJrYKR01QwU"&gt;this talk&lt;/a&gt; from Jireh Loreaux.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://leanprover-community.github.io/blog/posts/searching-for-theorems-in-mathlib/"&gt;Read more…&lt;/a&gt; (9 min remaining to read)&lt;/p&gt;&lt;/div&gt;</description><guid>https://leanprover-community.github.io/blog/posts/searching-for-theorems-in-mathlib/</guid><pubDate>Wed, 25 Jun 2025 09:26:31 GMT</pubDate></item><item><title>The correspondence between affine group schemes and Hopf algebras</title><link>https://leanprover-community.github.io/blog/posts/affine-group-schemes-hopf-algebra/</link><dc:creator>Yaël Dillies, Michał Mrugała, Andrew Yang</dc:creator><description>&lt;div&gt;&lt;p&gt;This February saw the birth of the &lt;a href="https://github.com/YaelDillies/Toric"&gt;&lt;strong&gt;Toric&lt;/strong&gt;&lt;/a&gt; project,
-whose aim is to build the theory of toric varieties
-following &lt;em&gt;Toric Varieties&lt;/em&gt; by Cox, Little and Schenck.&lt;/p&gt;
-&lt;p&gt;We soon discovered that toric varieties contained tori, and that Mathlib didn't.&lt;/p&gt;
-&lt;p&gt;This blog post is a double announcement:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;The unexpected prerequisite of algebraic tori was recently cleared;&lt;/li&gt;
-&lt;li&gt;We are looking for contributors to help with the second phase of the project,
-  i.e. toric geometry and its relation to convex geometry.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;a href="https://leanprover-community.github.io/blog/posts/affine-group-schemes-hopf-algebra/"&gt;Read more…&lt;/a&gt; (9 min remaining to read)&lt;/p&gt;&lt;/div&gt;</description><category>algebraic geometry</category><category>Toric</category><guid>https://leanprover-community.github.io/blog/posts/affine-group-schemes-hopf-algebra/</guid><pubDate>Tue, 24 Jun 2025 16:40:00 GMT</pubDate></item></channel></rss>
+&lt;p&gt;&lt;a href="https://leanprover-community.github.io/blog/posts/searching-for-theorems-in-mathlib/"&gt;Read more…&lt;/a&gt; (9 min remaining to read)&lt;/p&gt;&lt;/div&gt;</description><guid>https://leanprover-community.github.io/blog/posts/searching-for-theorems-in-mathlib/</guid><pubDate>Wed, 25 Jun 2025 09:26:31 GMT</pubDate></item></channel></rss>

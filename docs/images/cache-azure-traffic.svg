@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" viewport="0 0 1280px 673px">
+<title id="t">Data served per day by the old mathlib cache storage</title>
+<desc id="d">Monthly average from January 2025 to December 2026. About 0.3 to 0.8 TB a day through 2025, growing through 2026 to about 8 TB a day from August to November 2026, and 17.4 TB a day in the first week of December 2026. On 2 September 2026 the cache tool started reading from cache.mathlib.org by default; since then only older mathlib versions read from this storage.</desc>
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="56" y="26" font-size="16" font-weight="600" fill="#191919">Data served per day by the old cache storage</text>
+<text x="56" y="46" font-size="12.5" fill="#666666">Monthly average, TB per day. Old Azure storage only; traffic on cache.mathlib.org is not included.</text>
+<line x1="56" x2="736" y1="344.0" y2="344.0" stroke="#c8c8c8" stroke-width="1"/>
+<text x="48" y="348.0" font-size="11.5" fill="#666666" text-anchor="end">0</text>
+<line x1="56" x2="736" y1="274.0" y2="274.0" stroke="#ececec" stroke-width="1"/>
+<text x="48" y="278.0" font-size="11.5" fill="#666666" text-anchor="end">5</text>
+<line x1="56" x2="736" y1="204.0" y2="204.0" stroke="#ececec" stroke-width="1"/>
+<text x="48" y="208.0" font-size="11.5" fill="#666666" text-anchor="end">10</text>
+<line x1="56" x2="736" y1="134.0" y2="134.0" stroke="#ececec" stroke-width="1"/>
+<text x="48" y="138.0" font-size="11.5" fill="#666666" text-anchor="end">15</text>
+<line x1="56" x2="736" y1="64.0" y2="64.0" stroke="#ececec" stroke-width="1"/>
+<text x="48" y="68.0" font-size="11.5" fill="#666666" text-anchor="end">20 TB</text>
+<line x1="624.6" x2="624.6" y1="69.6" y2="344.0" stroke="#191919" stroke-width="1"/>
+<text x="618.6" y="79.6" font-size="11.5" fill="#191919" text-anchor="end">2 Sep 2026: the cache tool defaults to cache.mathlib.org.</text>
+<text x="618.6" y="94.6" font-size="11.5" fill="#191919" text-anchor="end">From then on, only older mathlib versions read from here.</text>
+<path d="M59.2,344.0 V343.9 Q59.2,339.9 63.2,339.9 H77.2 Q81.2,339.9 81.2,343.9 V344.0 Z" fill="#257de0"><title>Jan 2025: 0.29 TB per day</title></path>
+<text x="70.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Jan</text>
+<text x="70.2" y="378.0" font-size="11.5" fill="#191919" font-weight="600" text-anchor="middle">2025</text>
+<path d="M87.5,344.0 V344.0 Q87.5,340.6 90.9,340.6 H106.1 Q109.5,340.6 109.5,344.0 V344.0 Z" fill="#257de0"><title>Feb 2025: 0.24 TB per day</title></path>
+<path d="M115.8,344.0 V340.6 Q115.8,336.6 119.8,336.6 H133.8 Q137.8,336.6 137.8,340.6 V344.0 Z" fill="#257de0"><title>Mar 2025: 0.53 TB per day</title></path>
+<path d="M144.2,344.0 V343.2 Q144.2,339.2 148.2,339.2 H162.2 Q166.2,339.2 166.2,343.2 V344.0 Z" fill="#257de0"><title>Apr 2025: 0.34 TB per day</title></path>
+<text x="155.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Apr</text>
+<path d="M172.5,344.0 V342.4 Q172.5,338.4 176.5,338.4 H190.5 Q194.5,338.4 194.5,342.4 V344.0 Z" fill="#257de0"><title>May 2025: 0.40 TB per day</title></path>
+<path d="M200.8,344.0 V343.4 Q200.8,339.4 204.8,339.4 H218.8 Q222.8,339.4 222.8,343.4 V344.0 Z" fill="#257de0"><title>Jun 2025: 0.33 TB per day</title></path>
+<path d="M229.2,344.0 V340.4 Q229.2,336.4 233.2,336.4 H247.2 Q251.2,336.4 251.2,340.4 V344.0 Z" fill="#257de0"><title>Jul 2025: 0.54 TB per day</title></path>
+<text x="240.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Jul</text>
+<path d="M257.5,344.0 V342.5 Q257.5,338.5 261.5,338.5 H275.5 Q279.5,338.5 279.5,342.5 V344.0 Z" fill="#257de0"><title>Aug 2025: 0.39 TB per day</title></path>
+<path d="M285.8,344.0 V340.9 Q285.8,336.9 289.8,336.9 H303.8 Q307.8,336.9 307.8,340.9 V344.0 Z" fill="#257de0"><title>Sep 2025: 0.51 TB per day</title></path>
+<path d="M314.2,344.0 V339.6 Q314.2,335.6 318.2,335.6 H332.2 Q336.2,335.6 336.2,339.6 V344.0 Z" fill="#257de0"><title>Oct 2025: 0.60 TB per day</title></path>
+<text x="325.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Oct</text>
+<path d="M342.5,344.0 V336.8 Q342.5,332.8 346.5,332.8 H360.5 Q364.5,332.8 364.5,336.8 V344.0 Z" fill="#257de0"><title>Nov 2025: 0.80 TB per day</title></path>
+<path d="M370.8,344.0 V340.3 Q370.8,336.3 374.8,336.3 H388.8 Q392.8,336.3 392.8,340.3 V344.0 Z" fill="#257de0"><title>Dec 2025: 0.55 TB per day</title></path>
+<text x="381.8" y="330.3" font-size="11.5" fill="#191919" text-anchor="middle">0.55</text>
+<path d="M399.2,344.0 V332.6 Q399.2,328.6 403.2,328.6 H417.2 Q421.2,328.6 421.2,332.6 V344.0 Z" fill="#257de0"><title>Jan 2026: 1.10 TB per day</title></path>
+<text x="410.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Jan</text>
+<text x="410.2" y="378.0" font-size="11.5" fill="#191919" font-weight="600" text-anchor="middle">2026</text>
+<path d="M427.5,344.0 V327.1 Q427.5,323.1 431.5,323.1 H445.5 Q449.5,323.1 449.5,327.1 V344.0 Z" fill="#257de0"><title>Feb 2026: 1.49 TB per day</title></path>
+<path d="M455.8,344.0 V317.9 Q455.8,313.9 459.8,313.9 H473.8 Q477.8,313.9 477.8,317.9 V344.0 Z" fill="#257de0"><title>Mar 2026: 2.15 TB per day</title></path>
+<path d="M484.2,344.0 V315.1 Q484.2,311.1 488.2,311.1 H502.2 Q506.2,311.1 506.2,315.1 V344.0 Z" fill="#257de0"><title>Apr 2026: 2.35 TB per day</title></path>
+<text x="495.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Apr</text>
+<path d="M512.5,344.0 V294.5 Q512.5,290.5 516.5,290.5 H530.5 Q534.5,290.5 534.5,294.5 V344.0 Z" fill="#257de0"><title>May 2026: 3.82 TB per day</title></path>
+<path d="M540.8,344.0 V301.9 Q540.8,297.9 544.8,297.9 H558.8 Q562.8,297.9 562.8,301.9 V344.0 Z" fill="#257de0"><title>Jun 2026: 3.29 TB per day</title></path>
+<path d="M569.2,344.0 V275.1 Q569.2,271.1 573.2,271.1 H587.2 Q591.2,271.1 591.2,275.1 V344.0 Z" fill="#257de0"><title>Jul 2026: 5.21 TB per day</title></path>
+<text x="580.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Jul</text>
+<path d="M597.5,344.0 V233.8 Q597.5,229.8 601.5,229.8 H615.5 Q619.5,229.8 619.5,233.8 V344.0 Z" fill="#257de0"><title>Aug 2026: 8.16 TB per day</title></path>
+<text x="608.5" y="223.8" font-size="11.5" fill="#191919" text-anchor="middle">8.2</text>
+<path d="M625.8,344.0 V235.9 Q625.8,231.9 629.8,231.9 H643.8 Q647.8,231.9 647.8,235.9 V344.0 Z" fill="#257de0"><title>Sep 2026: 8.01 TB per day</title></path>
+<path d="M654.2,344.0 V231.9 Q654.2,227.9 658.2,227.9 H672.2 Q676.2,227.9 676.2,231.9 V344.0 Z" fill="#257de0"><title>Oct 2026: 8.29 TB per day</title></path>
+<text x="665.2" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Oct</text>
+<path d="M682.5,344.0 V220.7 Q682.5,216.7 686.5,216.7 H700.5 Q704.5,216.7 704.5,220.7 V344.0 Z" fill="#257de0"><title>Nov 2026: 9.09 TB per day</title></path>
+<text x="693.5" y="210.7" font-size="11.5" fill="#191919" text-anchor="middle">9.1</text>
+<path d="M710.8,344.0 V104.3 Q710.8,100.3 714.8,100.3 H728.8 Q732.8,100.3 732.8,104.3 V344.0 Z" fill="#257de0" fill-opacity="0.55"><title>Dec 2026 (first week): 17.41 TB per day</title></path>
+<text x="721.8" y="94.3" font-size="11.5" fill="#191919" text-anchor="middle">17.4</text>
+<text x="721.8" y="362.0" font-size="11.5" fill="#666666" text-anchor="middle">Dec</text>
+<text x="721.8" y="376.0" font-size="10.5" fill="#666666" text-anchor="middle">first week</text>
+</svg>
