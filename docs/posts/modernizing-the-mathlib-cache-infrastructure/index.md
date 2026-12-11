@@ -22,7 +22,6 @@ type: text
 >   `lake exe cache get`.
 > * For mathlib versions older than `v4.27.0`: please bump your version of mathlib.
 
-<!-- TEASER_END -->
 
 ## Introduction
 Mathlib is a large project, and compiling it from source can take a long time. For the benefit of its developers and downstream consumers,
